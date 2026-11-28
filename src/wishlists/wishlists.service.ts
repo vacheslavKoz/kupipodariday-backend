@@ -36,6 +36,7 @@ export class WishlistsService {
       name: dto.name,
       image: dto.image,
       owner: { id: id },
+      description: dto.description,
       items,
     });
 
@@ -83,6 +84,7 @@ export class WishlistsService {
     }
     if (dto.name !== undefined) wishlist.name = dto.name;
     if (dto.image !== undefined) wishlist.image = dto.image;
+    if (dto.description !== undefined) wishlist.description = dto.description;
     const saved = await this.wishlistRepo.save(wishlist);
     return this.findOne(saved.id);
   }

@@ -21,7 +21,7 @@ export class UsersService {
   ) {}
 
   async findByUsernameInternal(username: string): Promise<User> {
-    return this.findOne({ username });
+    return this.repo.findOne({ where: { username } });
   }
 
   private toPublicProfile(user: User): UserPublicProfileDto {

@@ -46,7 +46,7 @@ export class WishlistsController {
     @Body() updateWishlistDto: UpdateWishlistDto,
   ) {
     const ownerId = req.user.id;
-    return this.wishlistsService.update(id, ownerId, updateWishlistDto);
+    return this.wishlistsService.update(ownerId, id, updateWishlistDto);
   }
 
   @Delete(':id')

@@ -42,7 +42,9 @@ export class WishesController {
     const ownerId = req.user.id;
     return this.wishesService.copy(ownerId, id);
   }
+
   @Get(':id')
+  @UseGuards(JwtAuthGuard)
   findOne(@Param('id', ParseIntPipe) id: number) {
     return this.wishesService.findOne(id);
   }

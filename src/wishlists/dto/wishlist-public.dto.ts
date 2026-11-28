@@ -9,6 +9,9 @@ export class WishlistPublicDto {
   @Expose() name: string;
   @Expose() image: string;
 
+  @Expose()
+  description: string;
+
   @Type(() => UserPublicProfileDto)
   @Expose()
   owner: UserPublicProfileDto;
