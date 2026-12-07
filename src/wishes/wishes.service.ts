@@ -17,11 +17,19 @@ export class WishesService {
     @InjectRepository(Wish) private readonly repo: Repository<Wish>,
   ) {}
 
-  private toWishPublic(wish: Wish): WishPublicDto {
-    return plainToInstance(WishPublicDto, wish, {
-      excludeExtraneousValues: true,
-    });
-  }
+ private toWishPublic(wish: Wish): WishPublicDto {
+  const publicWish = plainToInstance(WishPublicDto, wish, {
+    excludeExtraneousValues: true,
+  });
+
+  publicWish.offers.forEach((offer) => {
+    if (offer.hidden) {
+      offer.user = undefined;
+    }
+  });
+
+  return publicWish;
+}
 
   async findWishesByUsername(username: string): Promise<WishPublicDto[]> {
     const wishes = await this.repo.find({
